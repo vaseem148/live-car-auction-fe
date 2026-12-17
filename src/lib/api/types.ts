@@ -1,0 +1,54 @@
+// Friendly names for the generated OpenAPI types (src/lib/api/schema.d.ts, `pnpm gen:api`).
+import type { components } from './schema';
+
+type Schemas = components['schemas'];
+
+export type AccidentHistory = Schemas['AccidentHistory'];
+export type AdminAuctionRow = Schemas['AdminAuctionRow'];
+export type AdminOverview = Schemas['AdminOverview'];
+export type AdminUser = Schemas['AdminUserOut'];
+export type AuctionCard = Schemas['AuctionCard'];
+export type AuctionDetail = Schemas['AuctionDetail'];
+export type AuctionLiveState = Schemas['AuctionLiveState'];
+export type AuctionStatus = Schemas['AuctionStatus'];
+export type AuthSession = Schemas['AuthSession'];
+export type BidOut = Schemas['BidOut'];
+export type BidResult = Schemas['BidResult'];
+export type BodyType = Schemas['BodyType'];
+export type CardIn = Schemas['CardIn'];
+export type CatalogMake = Schemas['CatalogMake'];
+export type DepositSummary = Schemas['DepositSummary'];
+export type Emirate = Schemas['Emirate'];
+export type ErrorResponse = Schemas['ErrorResponse'];
+export type EstimateIn = Schemas['EstimateIn'];
+export type FlagOut = Schemas['FlagOut'];
+export type FlagStatus = Schemas['FlagStatus'];
+export type InspectionSection = Schemas['InspectionSection'];
+export type Invoice = Schemas['InvoiceOut'];
+export type LedgerEntry = Schemas['LedgerEntryOut'];
+export type ListingIn = Schemas['ListingIn'];
+export type ListingOut = Schemas['ListingOut'];
+export type MakeCount = Schemas['MakeCount'];
+export type MarketStats = Schemas['MarketStats'];
+export type MeSummary = Schemas['MeSummary'];
+export type MyBid = Schemas['MyBid'];
+export type NotificationList = Schemas['NotificationList'];
+export type NotificationOut = Schemas['NotificationOut'];
+export type Outcome = Schemas['Outcome'];
+export type Page<T> = { items: T[]; total: number; page: number; pageSize: number };
+export type PriceFactor = Schemas['PriceFactor'];
+export type PriceEstimate = Schemas['PriceEstimate'];
+export type ReviewItem = Schemas['ReviewItem'];
+export type Role = Schemas['Role'];
+export type SellerAuction = Schemas['SellerAuction'];
+export type SellerDashboard = Schemas['SellerDashboard'];
+export type ServiceHistory = Schemas['ServiceHistory'];
+export type Spec = Schemas['Spec'];
+export type UploadOut = Schemas['UploadOut'];
+export type User = Schemas['UserOut'];
+export type VehicleIn = Schemas['VehicleIn'];
+export type VehicleOut = Schemas['VehicleOut'];
+export type WsTicket = Schemas['WsTicketOut'];
+
+export type ReserveState = AuctionCard['reserveState'];
+export type BrowseTab = 'live' | 'upcoming' | 'ended';

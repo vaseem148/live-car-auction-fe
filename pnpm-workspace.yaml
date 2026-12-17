@@ -1,0 +1,8 @@
+# pnpm settings for this standalone project (no `packages:` key, so this is not a monorepo).
+# pnpm 10+ blocks dependency install scripts unless they are explicitly allowed here.
+allowBuilds:
+  '@parcel/watcher': true
+  '@swc/core': true
+  esbuild: true
+  sharp: true
+  unrs-resolver: true

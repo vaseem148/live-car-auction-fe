@@ -1,0 +1,148 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Muzayada: dark-first. Charcoal surfaces, one electric accent (volt), green for winning and red
+ * for outbid. Layout uses logical utilities (ms-*, ps-*, start-*, text-start) so it mirrors in Arabic.
+ */
+:root {
+  color-scheme: dark;
+  --radius: 0.875rem;
+  --background: oklch(0.155 0.006 265);
+  --foreground: oklch(0.97 0.004 265);
+  --card: oklch(0.195 0.007 265);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.215 0.008 265);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.9 0.19 110);
+  --primary-foreground: oklch(0.17 0.03 110);
+  --secondary: oklch(0.25 0.008 265);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.23 0.007 265);
+  --muted-foreground: oklch(0.71 0.012 265);
+  --accent: oklch(0.9 0.19 110);
+  --accent-foreground: oklch(0.17 0.03 110);
+  --destructive: oklch(0.66 0.21 25);
+  --success: oklch(0.77 0.17 152);
+  --warning: oklch(0.81 0.15 72);
+  --border: oklch(1 0 0 / 0.09);
+  --input: oklch(1 0 0 / 0.15);
+  --ring: oklch(0.9 0.19 110);
+  --chart-1: oklch(0.9 0.19 110);
+  --chart-2: oklch(0.77 0.17 152);
+  --chart-3: oklch(0.66 0.21 25);
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), var(--font-plex-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-barlow), var(--font-plex-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: var(--font-plex-arabic), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 10px);
+
+  --animate-live-ping: live-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-flash: flash 0.9s ease-out;
+}
+
+@keyframes live-ping {
+  75%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes flash {
+  0% {
+    background-color: color-mix(in oklab, var(--primary) 28%, transparent);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  /* Arabic: IBM Plex Sans Arabic for everything, including display headings. */
+  [dir='rtl'] body {
+    font-family: var(--font-arabic);
+  }
+  [dir='rtl'] .font-display {
+    font-family: var(--font-arabic);
+    letter-spacing: 0;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 40%, transparent);
+    color: var(--foreground);
+  }
+}
+
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 82rem;
+  padding-inline: 1rem;
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Big tabular numbers (prices, clocks) in the condensed display face. */
+@utility figure {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  [dir='rtl'] & {
+    font-family: var(--font-barlow), var(--font-plex-arabic), sans-serif;
+  }
+}
+
+/* Subtle grid backdrop for hero sections. */
+@utility grid-backdrop {
+  background-image:
+    linear-gradient(to right, oklch(1 0 0 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(1 0 0 / 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
